@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe5ef"><title>من رو می‌بخشی؟ 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--deep:#d85b91;--ink:#74445b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 15px;background:linear-gradient(145deg,#fff1f6,#ffe0eb 55%,#fff3f8);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink)}
+.wrap{width:min(100%,480px)}.card{background:#ffffffdf;border:1px solid white;box-shadow:0 18px 55px #c95d8520;border-radius:30px;padding:32px 24px;text-align:center}
+.heart{font-size:55px;display:block;animation:beat 1.5s infinite}@keyframes beat{50%{transform:scale(1.12)}}
+.badge{display:inline-block;background:#fff0f6;color:#c45c88;padding:7px 15px;border-radius:30px;font-size:12px}
+h1{font-size:clamp(25px,6vw,34px);line-height:1.6;margin:16px 0 8px;color:#b94f7e}
+.sub{font-size:15px;line-height:2;color:#96677d;margin:0 auto 23px}
+.actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:58px}
+button{font:600 15px Vazirmatn,Tahoma,sans-serif;border:0;border-radius:17px;padding:12px 19px;min-height:48px;cursor:pointer;transition:transform .22s}
+button:focus-visible,input:focus-visible{outline:3px solid #b94f7e;outline-offset:3px}
+.yes{background:linear-gradient(135deg,#ed83ae,#d85b91);color:white;box-shadow:0 8px 18px #d85b9140}
+.no{background:#fff0f6;color:#a95b7c;border:1px solid #f8d3e2}
+#reaction{min-height:26px;margin:12px 0 0;font-size:13px;color:#b94f7e}
+.note{font-size:12px;color:#b18498;margin:18px 0 0}
+.stage{display:none;margin-top:16px}.stage.show{display:block;animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fields{display:grid;gap:13px;text-align:right;margin-top:18px}
+label{font-size:13px;color:#96677d;display:grid;gap:7px}
+input{width:100%;border:1px solid #f3cada;background:#fffafd;border-radius:13px;padding:12px;font:14px Vazirmatn,Tahoma,sans-serif;color:#74445b;min-height:47px}
+#status{font-size:14px;line-height:2;background:#fff0f6;border-radius:15px;padding:12px;margin-top:13px;display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<section class="card" id="s1"><span class="heart">💗</span><span class="badge">یه پیام کوچولو از ته دل</span>
+<h1>من رو می‌بخشی؟</h1><p class="sub">دوست دارم بدونم حست چیه... 🌷</p>
+<div class="actions"><button class="yes" id="forgiveYes">آره 💗</button><button class="no" id="forgiveNo">نه 🙈</button></div>
+<p id="r1" aria-live="polite"></p><p class="note">هر جوابی بدی محترمه؛ هیچ عجله یا اجباری نیست. 💕</p></section>
+<section class="card stage" id="s2"><span class="heart">🫂</span><h1>میای بغلم؟</h1><p class="sub">فقط اگه خودت هم دوست داشته باشی. 🌸</p>
+<div class="actions"><button class="yes" id="hugYes">آره 💞</button><button class="no" id="hugNo">نه 🙈</button></div>
+<p id="r2" aria-live="polite"></p><p class="note">«نه» گفتن همیشه کاملاً اوکیه. 💗</p></section>
+<section class="card stage" id="s3"><span class="heart">🐥</span><h1>پس کی ببینمت جوجه من؟🥺</h1>
+<p class="sub">اگه دوست داری، تاریخ و ساعت و جای دیدارمون رو انتخاب کن. 🎀</p>
+<div class="fields"><label>📅 تاریخ دیدار<input type="date" id="date" required></label>
+<label>⏰ ساعت دیدار<input type="time" id="time" required></label>
+<label>📍 مکان دیدار<input type="text" id="place" maxlength="120" placeholder="مثلاً یه کافه‌ی دنج..." required></label></div>
+<button class="yes" id="send" style="width:100%;margin-top:17px">ثبت انتخابم 💗</button>
+<div id="status" role="status" aria-live="polite"></div><p class="note">با ثبت انتخابت، جزئیات برای دعوت‌کننده فرستاده می‌شه.</p></section>
+</main>
+<script>
+const answers={forgiveness:null,hug:null};
+function shrink(button,box){let n=0;button.addEventListener('click',()=>{n++;button.style.transform=`scale(${Math.max(.68,1-n*.08)})`;box.textContent=['ممنون که صادقانه گفتی. 💗','می‌فهمم؛ انتخابت محترمه. 🌷','هر تصمیمی بگیری قابل احترامه.'][Math.min(n-1,2)];});}
+shrink(document.getElementById('forgiveNo'),document.getElementById('r1'));
+shrink(document.getElementById('hugNo'),document.getElementById('r2'));
+document.getElementById('forgiveYes').addEventListener('click',()=>{answers.forgiveness='آره';document.getElementById('s2').classList.add('show');document.getElementById('s2').scrollIntoView({behavior:'smooth',block:'nearest'});});
+document.getElementById('forgiveNo').addEventListener('click',()=>{answers.forgiveness='نه';});
+document.getElementById('hugYes').addEventListener('click',()=>{answers.hug='آره';document.getElementById('s3').classList.add('show');document.getElementById('s3').scrollIntoView({behavior:'smooth',block:'nearest'});});
+document.getElementById('hugNo').addEventListener('click',()=>{answers.hug='نه';});
+document.getElementById('send').addEventListener('click',async()=>{
+ const date=document.getElementById('date').value,time=document.getElementById('time').value,place=document.getElementById('place').value.trim(),status=document.getElementById('status');
+ status.style.display='block';
+ if(!date||!time||!place){status.textContent='لطفاً تاریخ، ساعت و مکان رو کامل کن.';return;}
+ const button=document.getElementById('send');button.disabled=true;button.textContent='در حال ارسال...';
+ try{
+  const response=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({forgiveness:answers.forgiveness||'ثبت نشده',hug:answers.hug||'ثبت نشده',date,time,place})});
+  if(!response.ok)throw new Error('send failed');
+  status.textContent='ثبت شد! جزئیات برای دعوت‌کننده فرستاده شد. 💗';button.textContent='ارسال شد ✓';
+ }catch(e){status.textContent='ارسال انجام نشد. لطفاً اتصال اینترنت رو بررسی کن و دوباره امتحان کن.';button.disabled=false;button.textContent='دوباره تلاش کن 💗';}
+});
+</script></body></html>
