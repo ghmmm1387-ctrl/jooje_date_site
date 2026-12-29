@@ -29,8 +29,11 @@ export async function onRequestPost({ request, env }) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: env.CHAT_ID, text: message })
   });
-  if (!telegramResponse.ok) return reply(502, { error: "Telegram delivery failed." });
-  return reply(200, { ok: true });
+  if (!telegramResponse.ok) {
+  const error = await telegramResponse.text();
+  console.error("Telegram error:", telegramResponse.status, error);
+  return reply(502, { error: "Telegram delivery failed." });
+  }
 }
 
 export async function onRequestGet() {
